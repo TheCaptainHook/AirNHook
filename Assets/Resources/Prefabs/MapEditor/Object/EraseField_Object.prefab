@@ -674,12 +674,26 @@ MonoBehaviour:
   turnOff: 0
   setPosition: 0
   orgPosition: {x: 0, y: 0}
-  _Dissolve_MainSprite: {fileID: 0}
+  _Dissolve_MainSprites: []
+  _dissolveMaterials: []
+  _floorLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  objectDropSound: 0
+  soundVolume: 1
+  soundDistance: 10
+  soundCooldown: 0.3
   canRespawn: 0
   activeRequirAmount: 0
   indicator: 0
   indicatorOffset_val_1: {x: 0, y: 3.5}
   indicatorOffset_val_2: {x: 0.6, y: 2}
+  isHorizontal: 0
+  indicatorStruct:
+    indicator: 0
+    indicator_1_position: {x: 0, y: 0}
+    indicator_2_position: {x: 0, y: 0}
+    isHorizontal: 0
   curActiveBtn: 0
 --- !u!114 &1774822881563696914
 MonoBehaviour:
@@ -696,12 +710,35 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
+  data:
+    id: 0
+    position: {x: 0, y: 0}
+    quaternion: {x: 0, y: 0, z: 0, w: 0}
+    scale: {x: 0, y: 0, z: 0}
+    activeRequirAmount: 0
+    indicatorStruct:
+      indicator: 0
+      indicator_1_position: {x: 0, y: 0}
+      indicator_2_position: {x: 0, y: 0}
+      isHorizontal: 0
+    jumpingPower: 0
+    talPot: {x: 0, y: 0}
+    rotateRate: 0
+    fireRate: 0
+    onHoldRotation: 0
+    onLeft: 0
+    paths: []
+    moveSpeed: 0
+    moveDistance: 0
+    bridgeLength: 0
+    connectionPoint: {x: 0, y: 0}
   onSync: 0
   onActive: 0
-  base_2_Field: {fileID: 5767043856873232950}
-  main_Field: {fileID: 5139990301046049554}
-  main_Light: {fileID: 1495019376651709230}
-  main_Field_Sprite: {fileID: 3910401765213147502}
+  _EnergyField_obj: {fileID: 5139990301046049554}
+  _Light2D_obj: {fileID: 1495019376651709230}
+  _EnergyField_light_obj: {fileID: 523638385175034215}
+  _EraseField_Field_sr: {fileID: 2225471305717717276}
+  onoffDuration_rate: 1
 --- !u!114 &600912761600305681
 MonoBehaviour:
   m_ObjectHideFlags: 0
