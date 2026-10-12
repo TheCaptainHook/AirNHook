@@ -2091,7 +2091,7 @@
     "m_Title": "Auto-Scroll UV Upwards",
     "m_Position": {
         "x": -718.0,
-        "y": 2302.499755859375
+        "y": 2302.5
     }
 }
 
@@ -2101,7 +2101,7 @@
     "m_ObjectId": "1ecd9603025c4d14a954b4537c83ca79",
     "m_Title": "Sample Auto-Scroll Noise Textures and Blend Them Together",
     "m_Position": {
-        "x": 119.0001220703125,
+        "x": 119.0,
         "y": 1913.5
     }
 }
@@ -4294,7 +4294,7 @@
     "m_Title": "Add Glow Noise to Tinted Sprite",
     "m_Position": {
         "x": 2737.0,
-        "y": 1419.5001220703125
+        "y": 1419.5
     }
 }
 
@@ -4750,7 +4750,7 @@
     "m_ObjectId": "83a22bb654a94f89865002085d10b38f",
     "m_Title": "Sample Sprite Texture (From Sprite Renderer)",
     "m_Position": {
-        "x": 1191.9998779296875,
+        "x": 1192.0,
         "y": 1474.5
     }
 }
@@ -5180,7 +5180,7 @@
     "m_ObjectId": "93061c486db04e0aad78bf35b26045ce",
     "m_Title": "Combine Glow Noise with Sampled Sprite's G Channel",
     "m_Position": {
-        "x": 1349.9996337890625,
+        "x": 1350.0,
         "y": 2169.5
     }
 }
@@ -7212,7 +7212,7 @@
     "m_Title": "New Group",
     "m_Position": {
         "x": 2354.0,
-        "y": 1309.5001220703125
+        "y": 1309.5
     }
 }
 
@@ -7930,8 +7930,8 @@
     "m_ObjectId": "f94d0771c59c41b68df74304c473516a",
     "m_Title": "Tint Sampled Sprite's R Channel",
     "m_Position": {
-        "x": 1851.9998779296875,
-        "y": 1677.500244140625
+        "x": 1852.0,
+        "y": 1677.5
     }
 }
 
@@ -7972,7 +7972,7 @@
     "m_Title": "Auto-Scroll UV Downwards",
     "m_Position": {
         "x": -568.0,
-        "y": 1828.5001220703125
+        "y": 1828.5
     }
 }
 

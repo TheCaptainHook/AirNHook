@@ -12243,8 +12243,8 @@
         {
             "id": 353,
             "position": {
-                "x": -3.8299999237060549,
-                "y": 24.6299991607666
+                "x": -10.350000381469727,
+                "y": 28.049999237060548
             },
             "quaternion": {
                 "x": 0.0,
@@ -12291,8 +12291,8 @@
         {
             "id": 354,
             "position": {
-                "x": -1.9600000381469727,
-                "y": 24.56999969482422
+                "x": -8.480000495910645,
+                "y": 27.989999771118165
             },
             "quaternion": {
                 "x": 0.0,
@@ -12329,6 +12329,54 @@
             "onLeft": false,
             "paths": [],
             "moveSpeed": 0.0,
+            "moveDistance": 0.0,
+            "bridgeLength": 0.0,
+            "connectionPoint": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        {
+            "id": 334,
+            "position": {
+                "x": -1.3899999856948853,
+                "y": 24.799999237060548
+            },
+            "quaternion": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "activeRequirAmount": 0,
+            "indicatorStruct": {
+                "indicator": 0,
+                "indicator_1_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "indicator_2_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "isHorizontal": false
+            },
+            "jumpingPower": 0,
+            "talPot": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "rotateRate": 0.0,
+            "fireRate": 0.0,
+            "onHoldRotation": false,
+            "onLeft": false,
+            "paths": [],
+            "moveSpeed": 1.0,
             "moveDistance": 0.0,
             "bridgeLength": 0.0,
             "connectionPoint": {
@@ -12435,12 +12483,12 @@
                     "y": 20.850000381469728
                 },
                 {
-                    "x": -3.8299999237060549,
-                    "y": 24.6299991607666
+                    "x": -10.350000381469727,
+                    "y": 28.049999237060548
                 },
                 {
-                    "x": -1.9600000381469727,
-                    "y": 24.56999969482422
+                    "x": -8.479999542236329,
+                    "y": 27.989999771118165
                 }
             ],
             "lightPositions": [],
