@@ -676,6 +676,13 @@ MonoBehaviour:
   orgPosition: {x: 0, y: 0}
   _Dissolve_MainSprites: []
   _dissolveMaterials: []
+  _floorLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  objectDropSound: 0
+  soundVolume: 1
+  soundDistance: 10
+  soundCooldown: 0.3
   canRespawn: 0
   activeRequirAmount: 0
   indicator: 0
@@ -727,10 +734,12 @@ MonoBehaviour:
     connectionPoint: {x: 0, y: 0}
   onSync: 0
   onActive: 0
-  base_2_Field: {fileID: 234717741430986448}
-  main_Field: {fileID: 5139990301046049554}
-  main_Light: {fileID: 1495019376651709230}
-  main_Field_Sprite: {fileID: 3910401765213147502}
+  _EnergyField_obj: {fileID: 5139990301046049554}
+  _Light2D_obj: {fileID: 1495019376651709230}
+  _EnergyField_light_obj: {fileID: 523638385175034215}
+  _EraseField_Field_sr: {fileID: 8220356852039619780}
+  onoffDuration_rate: 1
+  _fadeDuration: 1
 --- !u!114 &1882674969398780930
 MonoBehaviour:
   m_ObjectHideFlags: 0

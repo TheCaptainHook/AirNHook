@@ -237,7 +237,7 @@ public class WDMP_Net : ActivatableObject_Net_Entity
     
     public (Vector2 target, float min, float max) GetPath(ButtonActivatableObjectStruct data)
     {
-        if (data.moveDistance == 0) return (default, 0, 0);
+        if (data.moveDistance == 0) return (data.position, data.position.x, data.position.x);
 
         Vector2 target = new Vector2(data.position.x + data.moveDistance, data.position.y); // 최대 이동거리
 

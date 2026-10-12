@@ -9,7 +9,7 @@ public class StageSelectorComputer : BuildObj, IInteractable
     private static readonly int Left = Animator.StringToHash("Left");
     private static readonly int Right = Animator.StringToHash("Right");
     private static readonly int Surprise = Animator.StringToHash("Surprise");
-    private static readonly int Reset = Animator.StringToHash("Reset");
+    // private static readonly int Reset = Animator.StringToHash("Reset");
     private static readonly int Line = Animator.StringToHash("Line");
     #endregion
 
@@ -68,10 +68,7 @@ public class StageSelectorComputer : BuildObj, IInteractable
         ExitPointObj obj = MapEditor.Instance.exitDoorObjectTransform.GetChild(0).gameObject.GetComponent<ExitPointObj>();
         if (obj.nextMapId != string.Empty)
         {
-            if (_key == null)
-            {
-                _key = Managers.Stage.CmdBatchObject("Key");
-            }
+            _key = Managers.Stage.Server_Lobby_SpawnKey(); //RPC
 
             ObjectData data = MapEditor.Instance.CurMap.FindObjectData(1000);
             _key.transform.position = data.position;

@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.Animations;
 using Mirror;
 
 public class ChainPullButton_chack_collider :  NetworkBehaviour, IInteractable, IInhalable
@@ -10,6 +11,9 @@ public class ChainPullButton_chack_collider :  NetworkBehaviour, IInteractable, 
     private Rigidbody2D Rb { get { _rb ??= GetComponent<Rigidbody2D>(); return _rb; } }
 
 
+    private ParentConstraint _parentConstraint;
+    private ParentConstraint ParentConstraint { get { _parentConstraint ??= GetComponent<ParentConstraint>(); return _parentConstraint; } }
+
     public bool rl; //true : r, false : l
 
     public void OnInhaling(bool onoff)
@@ -17,11 +21,11 @@ public class ChainPullButton_chack_collider :  NetworkBehaviour, IInteractable, 
         if(onoff)
         {
             // transform.GetComponent<Collider2D>().enabled = false;
-            transform.GetComponent<Rigidbody2D>().gravityScale = 0f;
+            Rb.gravityScale = 0f;
         }else
         {
             // transform.GetComponent<Collider2D>().enabled = true;
-            transform.GetComponent<Rigidbody2D>().gravityScale = 10f;
+            Rb.gravityScale = 10f;
         }
     }
     public void RemoveVelocity()
@@ -45,17 +49,19 @@ public class ChainPullButton_chack_collider :  NetworkBehaviour, IInteractable, 
     
     public void Inhalation(Transform accessor)
     {
-
-        Cmd_OnInhaling(true);
         if (!rl) //false(l) : blue, true(r) : red
         { 
             Debug.Log("left");
+            if(!Net.L_Can_Haling) return;
             Net.Cmd_Start_Track_L(accessor.root.gameObject.GetComponent<NetworkIdentity>().netId);
         }else
         {
             Debug.Log("right");
+            if(Net.R_Can_Haling) return;
             Net.Cmd_Start_Track_R(accessor.root.gameObject.GetComponent<NetworkIdentity>().netId);
         }
+
+        Cmd_OnInhaling(true);
     }
    
 
@@ -118,6 +124,35 @@ public void Air_PickUpSound()
 #endregion
 #region IInteractable
     [field: SerializeField] protected ObjectTypeEnum _objectType = ObjectTypeEnum.Grab;
+    [SyncVar] public uint _Left_Grapper_NetId = 99999;
+    [SyncVar] public uint _Right_Grapper_NetId= 99999;
+    
+    [Command(requiresAuthority = false)]
+    private void Cmd_Set_GrapperNetId(uint netId, bool isRight)
+    {
+        if (isRight)
+        {
+            _Right_Grapper_NetId = netId;
+        }
+        else
+        {
+            _Left_Grapper_NetId = netId;
+        }
+    }
+    private bool Check_Match_NetId(uint netId, bool isRight)
+    {
+        if(isRight)
+        {
+            if(_Right_Grapper_NetId == netId) return true;
+            else return false;
+        }
+        else
+        {
+            if(_Left_Grapper_NetId == netId) return true;
+            else return false;
+        }
+    
+    }
 
     public void Interaction(Transform accessor)
     {
@@ -127,29 +162,47 @@ public void Air_PickUpSound()
         if(rl) //false(l) : blue, true(r) : red
         {
             if(Net._Right_isAirGun_Attached) return;
+            if(Net._Right_isHaling) return;
+
             if(Net._Right_isGrapping)
             {
+                if(!Check_Match_NetId(sm.netId, true)) return;
+
                 Cmd_OnInhaling(false);
                 Net.Cmd_Stop_Track_R();
+
+                Cmd_Set_GrapperNetId(99999, true);
+
             }else
             {
                 Cmd_OnInhaling(true);
                 Net.Cmd_Start_Track_R(sm.netId);
+
+                Cmd_Set_GrapperNetId(sm.netId, true);
             }
+
             Debug.Log("Right");
             
         }
         else
         {
             if(Net._Left_isAirGun_Attached) return;
+            if(Net._Left_isHaling) return;
+            
             if(Net._Left_isGrapping)
             {
+                if(!Check_Match_NetId(sm.netId, false)) return;
+
                 Cmd_OnInhaling(false);
                 Net.Cmd_Stop_Track_L();
+                 
+                Cmd_Set_GrapperNetId(99999, false);
             }else
             {
                 Cmd_OnInhaling(true);
                 Net.Cmd_Start_Track_L(sm.netId);
+
+                Cmd_Set_GrapperNetId(sm.netId, false);
             }
             Debug.Log("Left");
         }
@@ -199,6 +252,17 @@ public void Air_PickUpSound()
     {
         if(_E_Btn != null) _E_Btn = null;
         Managers.UI.HideUI<UI_ShowEButton>();
+    }
+
+    public void Constranint_Reset()
+    {
+        if (ParentConstraint.sourceCount > 0)
+        {
+            ParentConstraint.RemoveSource(0);
+        }
+
+        OnInhaling(false);
+        
     }
  #endregion
 }

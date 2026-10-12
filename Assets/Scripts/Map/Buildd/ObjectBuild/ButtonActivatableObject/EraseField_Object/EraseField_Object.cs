@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EraseField_Object : ActivatableObjectEntity
 {
-
+    //ShaderGraph_Energy_Lit
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!NetworkServer.active) return;

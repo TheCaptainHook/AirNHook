@@ -283,6 +283,11 @@ public class ChainPullButton_Net : ButtonEntity_Net
     [SyncVar] public bool _Right_isAirGun_Attached;
     [SyncVar] public bool _Right_isGrapping;
     
+    public bool L_Can_Haling => !_Left_isGrapping;
+    public bool L_Can_Grapping => !_Left_isHaling && !_Left_isAirGun_Attached && !_Left_isGrapping;
+    public bool R_Can_Haling => !_Right_isGrapping;
+    public bool R_Can_Grapping => !_Right_isHaling && !_Right_isAirGun_Attached && !_Right_isGrapping;
+    
     [Space(10)]
     public bool _r_onRecovery;
     public bool _l_onRecovery;
@@ -363,7 +368,7 @@ public class ChainPullButton_Net : ButtonEntity_Net
     }
     private IEnumerator L_ChainCoroutine(Transform target) //Server
     {
-        Transform player = target.root;
+        Transform player = target;
         // Rigidbody2D playerRb = player.GetComponent<Rigidbody2D>();
         PlayerSM sm = player.GetComponent<PlayerSM>();
 
@@ -402,6 +407,7 @@ public class ChainPullButton_Net : ButtonEntity_Net
                 {
                     HookSM hook = player.GetComponent<HookSM>();
                     hook.ReleaseItem();
+                    Left_RPC_RemoveGrabSource(hook.GetComponent<NetworkIdentity>().netId);
                     Cmd_Stop_Track_L();
                     yield break;
                 }
@@ -409,6 +415,16 @@ public class ChainPullButton_Net : ButtonEntity_Net
             }
             yield return null;
         }
+    }
+
+    [ClientRpc]
+    private void Left_RPC_RemoveGrabSource(uint id)
+    {
+        HookSM hookSM = NetworkClient.spawned.TryGetValue(id, out NetworkIdentity identity) ? identity.gameObject.GetComponent<HookSM>() : null;
+        if(hookSM == null) return;
+        hookSM.ReleaseItem();
+
+        _l_Chain.CCC.Constranint_Reset();
     }
 #endregion
 #region Right
@@ -439,7 +455,7 @@ public class ChainPullButton_Net : ButtonEntity_Net
     }
     private IEnumerator R_ChainCoroutine(Transform target) //Server
     {
-        Transform player = target.root;
+        Transform player = target;
         // Rigidbody2D playerRb = player.GetComponent<Rigidbody2D>();
         PlayerSM sm = player.GetComponent<PlayerSM>();
 
@@ -478,6 +494,7 @@ public class ChainPullButton_Net : ButtonEntity_Net
                 {
                     HookSM hook = player.GetComponent<HookSM>();
                     hook.ReleaseItem();
+                    Right_RPC_RemoveGrabSource(hook.GetComponent<NetworkIdentity>().netId);
                     Cmd_Stop_Track_R();
                     yield break;
                 }
@@ -485,6 +502,15 @@ public class ChainPullButton_Net : ButtonEntity_Net
             }
             yield return null;
         }
+    }
+    [ClientRpc]
+    private void Right_RPC_RemoveGrabSource(uint id)
+    {
+        HookSM hookSM = NetworkClient.spawned.TryGetValue(id, out NetworkIdentity identity) ? identity.gameObject.GetComponent<HookSM>() : null;
+        if(hookSM == null) return;
+        hookSM.ReleaseItem();
+
+        _r_Chain.CCC.Constranint_Reset();
     }
 #endregion
 
@@ -564,7 +590,7 @@ public class ChainPullButton_Net : ButtonEntity_Net
         {
             AirSM player = target.GetComponent<AirSM>();
             _Right_isHaling = true;
-            _r_chain_coroutine = StartCoroutine(R_ChainCoroutine(player.shakingEffectOnAirGun.transform));
+            _r_chain_coroutine = StartCoroutine(R_ChainCoroutine(player.gameObject.transform));
 
         }else if(target.characterType == CharacterType.Hook)
         {
@@ -589,13 +615,14 @@ public class ChainPullButton_Net : ButtonEntity_Net
         {
             AirSM player = target.GetComponent<AirSM>();
             _Left_isHaling = true;
-            _l_chain_coroutine = StartCoroutine(L_ChainCoroutine(player.shakingEffectOnAirGun.transform));
+            _l_chain_coroutine = StartCoroutine(L_ChainCoroutine(player.gameObject.transform));
 
         }else if(target.characterType == CharacterType.Hook)
         {
             PlayerSM player = target.GetComponent<HookSM>();
             _Left_isGrapping = true;
-            _l_chain_coroutine = StartCoroutine(L_ChainCoroutine(player.grabSource.sourceTransform)); 
+            // _l_chain_coroutine = StartCoroutine(L_ChainCoroutine(player.grabSource.sourceTransform)); 
+             _l_chain_coroutine = StartCoroutine(L_ChainCoroutine(player.gameObject.transform)); 
         }
     }
     //====
