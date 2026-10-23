@@ -123,7 +123,7 @@ public class ActivatableObjectEntity : BuildObj
             ButtonActivatableObjectStruct objData = (ButtonActivatableObjectStruct)(object)data;
             ButtonActivatedObjectStruct = objData;
 
-            AdditionalInspectorConfig();
+            AdditionalInspectorConfig(); 
 
             if (Application.isPlaying)
             {

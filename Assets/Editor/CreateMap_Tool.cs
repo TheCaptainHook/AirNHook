@@ -511,6 +511,7 @@ public class CreateMap_Tool : EditorWindow
             case 367:
             case 371:
             case 375:
+            case 380:
                 SelectActiveOBJ(obj, curMapEditor.buttonActivatableObjectTransform);
                 break;
             case 306:
