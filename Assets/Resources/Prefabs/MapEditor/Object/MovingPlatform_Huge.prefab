@@ -300,6 +300,21 @@ MonoBehaviour:
     indicator_2_position: {x: 0, y: 0}
     isHorizontal: 0
   curActiveBtn: 0
+  _isTopToBottom: 1
+  _onActive: 0
+  _steamEffect_animator_1: {fileID: 5350873684467397978}
+  _steamEffect_animator_2: {fileID: 251525435593494773}
+  _blueCoolTime: 3
+  _cur_blueCoolTime: 0
+  _yellowCoolTime: 1
+  _cur_yellowCoolTime: 0
+  _recover_speed: 5
+  _cur_redCooltime: 0
+  _redCooltime: 2
+  _red_speed: 10
+  slowDownDistance: 2
+  minSpeed: 1
+  _startPosition: {x: 0, y: 0}
   _endPosition: {x: 0, y: 0}
   targetLayer:
     serializedVersion: 2
@@ -341,8 +356,10 @@ MonoBehaviour:
     moveDistance: 0
     bridgeLength: 0
     connectionPoint: {x: 0, y: 0}
+    isTopToBottom: 0
   onSync: 0
   onActive: 0
+  _endPosition: {x: 0, y: 0}
 --- !u!114 &7049236817171791479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,7 +386,7 @@ MonoBehaviour:
   - {x: 2.4780583, y: -0.0037064552, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: 56164
+  m_InstanceId: 59272
   m_LocalBounds:
     m_Center: {x: 0.0007185936, y: 2.4893599, z: 0}
     m_Extent: {x: 2.4773397, y: 2.4930663, z: 0}
@@ -777,6 +794,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0cc269302dd6e9b4ebf5c2662c2d2493, type: 3}
+--- !u!95 &251525435593494773 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1343040325880912845, guid: 0cc269302dd6e9b4ebf5c2662c2d2493, type: 3}
+  m_PrefabInstance: {fileID: 1287722740818545464}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &644487532575192281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1814745030936592353, guid: 0cc269302dd6e9b4ebf5c2662c2d2493, type: 3}
@@ -850,6 +872,11 @@ PrefabInstance:
 --- !u!4 &4741775518509257078 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1814745030936592353, guid: 0cc269302dd6e9b4ebf5c2662c2d2493, type: 3}
+  m_PrefabInstance: {fileID: 6404522515552677527}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &5350873684467397978 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1343040325880912845, guid: 0cc269302dd6e9b4ebf5c2662c2d2493, type: 3}
   m_PrefabInstance: {fileID: 6404522515552677527}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8819831893736088417

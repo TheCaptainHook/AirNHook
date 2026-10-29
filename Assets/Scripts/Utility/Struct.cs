@@ -193,6 +193,8 @@ public struct ButtonActivatableObjectStruct
     public float bridgeLength;
     public Vector2 connectionPoint;
 
+    public bool isTopToBottom; //Moving Platform_Huge
+
     #region Primary Constructor
     private  ButtonActivatableObjectStruct
     (
@@ -212,7 +214,8 @@ public struct ButtonActivatableObjectStruct
         float moveSpeed,
         float moveDistance,
         float bridgeLength,
-        Vector2 connectionPoint
+        Vector2 connectionPoint,
+        bool isTopToBottom
     )
     {
         //Default
@@ -238,6 +241,8 @@ public struct ButtonActivatableObjectStruct
         //Bridge
         this.bridgeLength = bridgeLength;
         this.connectionPoint = connectionPoint;
+        //Moving Platform_Huge
+        this.isTopToBottom = isTopToBottom;
     }
     private ButtonActivatableObjectStruct(ButtonActivatableObjectStruct other) : this(
         other.id, other.position, other.quaternion, other.scale,other.activeRequirAmount, other.indicatorStruct,
@@ -245,7 +250,7 @@ public struct ButtonActivatableObjectStruct
         other.talPot,
         other.rotateRate, other.fireRate, other.onHoldRotation, other.onLeft,
         other.paths, other.moveSpeed, other.moveDistance,
-        other.bridgeLength, other.connectionPoint
+        other.bridgeLength, other.connectionPoint, other.isTopToBottom
     )
     {}
     #endregion
@@ -262,7 +267,8 @@ public struct ButtonActivatableObjectStruct
         moveSpeed: 0,
         moveDistance: 0,
         bridgeLength: 0,
-        connectionPoint: Vector2.zero
+        connectionPoint: Vector2.zero,
+        isTopToBottom: false
     );
     //indicatorStruct [X]
      private static ButtonActivatableObjectStruct Base(int id, Vector2 position, Quaternion quaternion, Vector3 scale, int activeRequirAmount) => new ButtonActivatableObjectStruct(
@@ -277,7 +283,8 @@ public struct ButtonActivatableObjectStruct
        moveSpeed: 0,
        moveDistance: 0,
        bridgeLength: 0,
-       connectionPoint: Vector2.zero
+       connectionPoint: Vector2.zero,
+    isTopToBottom: false
    );
 
     public ButtonActivatableObjectStruct(int id, Vector2 position, Quaternion quaternion, Vector3 scale, int activeRequirAmount, IndicatorStruct indicatorStruct)
@@ -325,6 +332,12 @@ public struct ButtonActivatableObjectStruct
     {
         this.bridgeLength = bridgeLength;
         this.connectionPoint = connectionPoint;
+    }
+    //Moving Platform_Huge
+    public ButtonActivatableObjectStruct(int id, Vector2 position, Quaternion quaternion, Vector3 scale, int activeRequirAmount, IndicatorStruct indicatorStruct, bool isTopToBottom)
+    : this(Base(id, position, quaternion, scale, activeRequirAmount, indicatorStruct))
+    {
+        this.isTopToBottom = isTopToBottom;
     }
 }
 #endregion
