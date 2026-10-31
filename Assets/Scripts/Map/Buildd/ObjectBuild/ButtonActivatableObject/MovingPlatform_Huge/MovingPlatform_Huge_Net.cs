@@ -11,7 +11,7 @@ public class MovingPlatform_Huge_Net : ActivatableObject_Net_Entity
         get
         {
             if(_mh == null) _mh = GetComponent<MovingPlatform_Huge>();
-            return MH;
+            return _mh;
         }
     }
 
@@ -34,7 +34,7 @@ public class MovingPlatform_Huge_Net : ActivatableObject_Net_Entity
             server_cooltime = MH._cur_blueCoolTime
         };
         
-        Debug.Log($"Server Change State Blue : {_snap.server_cooltime}");
+        // Debug.Log($"Server Change State Blue : {_snap.server_cooltime}");
 
     }
 #endregion //Server

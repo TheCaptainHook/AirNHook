@@ -301,6 +301,8 @@ MonoBehaviour:
     isHorizontal: 0
   curActiveBtn: 0
   _isTopToBottom: 1
+  _currentState: 0
+  _prevState: 0
   _onActive: 0
   _steamEffect_animator_1: {fileID: 5350873684467397978}
   _steamEffect_animator_2: {fileID: 251525435593494773}
@@ -308,10 +310,10 @@ MonoBehaviour:
   _cur_blueCoolTime: 0
   _yellowCoolTime: 1
   _cur_yellowCoolTime: 0
-  _recover_speed: 5
   _cur_redCooltime: 0
   _redCooltime: 2
   _red_speed: 10
+  _recover_speed: 5
   slowDownDistance: 2
   minSpeed: 1
   _startPosition: {x: 0, y: 0}
@@ -386,7 +388,7 @@ MonoBehaviour:
   - {x: 2.4780583, y: -0.0037064552, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: 59272
+  m_InstanceId: 57124
   m_LocalBounds:
     m_Center: {x: 0.0007185936, y: 2.4893599, z: 0}
     m_Extent: {x: 2.4773397, y: 2.4930663, z: 0}
@@ -491,7 +493,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7059203474547820485
 Transform:
   m_ObjectHideFlags: 0
@@ -573,7 +575,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6577619971398396529
 Transform:
   m_ObjectHideFlags: 0

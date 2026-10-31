@@ -12255,16 +12255,16 @@
             "isTopToBottom": false
         },
         {
-            "id": 353,
+            "id": 380,
             "position": {
-                "x": -10.350000381469727,
-                "y": 28.049999237060548
+                "x": -8.569999694824219,
+                "y": 32.130001068115237
             },
             "quaternion": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
+                "z": 1.0,
+                "w": 0.0
             },
             "scale": {
                 "x": 1.0,
@@ -12304,10 +12304,10 @@
             "isTopToBottom": false
         },
         {
-            "id": 354,
+            "id": 380,
             "position": {
-                "x": -8.480000495910645,
-                "y": 27.989999771118165
+                "x": -3.630000114440918,
+                "y": 27.15999984741211
             },
             "quaternion": {
                 "x": 0.0,
@@ -12355,14 +12355,14 @@
         {
             "id": 380,
             "position": {
-                "x": -1.3799999952316285,
-                "y": 30.799999237060548
+                "x": 14.75,
+                "y": 27.579999923706056
             },
             "quaternion": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 1.0,
-                "w": 0.0
+                "z": -0.7071068286895752,
+                "w": 0.7071068286895752
             },
             "scale": {
                 "x": 1.0,
@@ -12399,7 +12399,252 @@
                 "x": 0.0,
                 "y": 0.0
             },
-            "isTopToBottom": false
+            "isTopToBottom": true
+        },
+        {
+            "id": 380,
+            "position": {
+                "x": 4.460000038146973,
+                "y": 27.299999237060548
+            },
+            "quaternion": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "activeRequirAmount": 0,
+            "indicatorStruct": {
+                "indicator": 0,
+                "indicator_1_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "indicator_2_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "isHorizontal": false
+            },
+            "jumpingPower": 0,
+            "talPot": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "rotateRate": 0.0,
+            "fireRate": 0.0,
+            "onHoldRotation": false,
+            "onLeft": false,
+            "paths": [],
+            "moveSpeed": 0.0,
+            "moveDistance": 0.0,
+            "bridgeLength": 0.0,
+            "connectionPoint": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isTopToBottom": true
+        },
+        {
+            "id": 380,
+            "position": {
+                "x": -30.719999313354493,
+                "y": 25.183181762695314
+            },
+            "quaternion": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "scale": {
+                "x": 0.8409000039100647,
+                "y": 0.8409000039100647,
+                "z": 0.8409000039100647
+            },
+            "activeRequirAmount": 2,
+            "indicatorStruct": {
+                "indicator": 2,
+                "indicator_1_position": {
+                    "x": -30.719999313354493,
+                    "y": 25.183181762695314
+                },
+                "indicator_2_position": {
+                    "x": -30.719999313354493,
+                    "y": 27.299999237060548
+                },
+                "isHorizontal": false
+            },
+            "jumpingPower": 0,
+            "talPot": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "rotateRate": 0.0,
+            "fireRate": 0.0,
+            "onHoldRotation": false,
+            "onLeft": false,
+            "paths": [],
+            "moveSpeed": 0.0,
+            "moveDistance": 0.0,
+            "bridgeLength": 0.0,
+            "connectionPoint": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isTopToBottom": true
+        },
+        {
+            "id": 380,
+            "position": {
+                "x": -25.739999771118165,
+                "y": 25.183181762695314
+            },
+            "quaternion": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "scale": {
+                "x": 0.8409000039100647,
+                "y": 0.8409000039100647,
+                "z": 0.8409000039100647
+            },
+            "activeRequirAmount": 0,
+            "indicatorStruct": {
+                "indicator": 0,
+                "indicator_1_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "indicator_2_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "isHorizontal": false
+            },
+            "jumpingPower": 0,
+            "talPot": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "rotateRate": 0.0,
+            "fireRate": 0.0,
+            "onHoldRotation": false,
+            "onLeft": false,
+            "paths": [],
+            "moveSpeed": 0.0,
+            "moveDistance": 0.0,
+            "bridgeLength": 0.0,
+            "connectionPoint": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isTopToBottom": true
+        },
+        {
+            "id": 380,
+            "position": {
+                "x": -20.75,
+                "y": 25.183181762695314
+            },
+            "quaternion": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "scale": {
+                "x": 0.8409000039100647,
+                "y": 0.8409000039100647,
+                "z": 0.8409000039100647
+            },
+            "activeRequirAmount": 0,
+            "indicatorStruct": {
+                "indicator": 0,
+                "indicator_1_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "indicator_2_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "isHorizontal": false
+            },
+            "jumpingPower": 0,
+            "talPot": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "rotateRate": 0.0,
+            "fireRate": 0.0,
+            "onHoldRotation": false,
+            "onLeft": false,
+            "paths": [],
+            "moveSpeed": 0.0,
+            "moveDistance": 0.0,
+            "bridgeLength": 0.0,
+            "connectionPoint": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isTopToBottom": true
+        },
+        {
+            "id": 380,
+            "position": {
+                "x": -15.65999984741211,
+                "y": 25.183181762695314
+            },
+            "quaternion": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "scale": {
+                "x": 0.8409000039100647,
+                "y": 0.8409000039100647,
+                "z": 0.8409000039100647
+            },
+            "activeRequirAmount": 0,
+            "indicatorStruct": {
+                "indicator": 0,
+                "indicator_1_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "indicator_2_position": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "isHorizontal": false
+            },
+            "jumpingPower": 0,
+            "talPot": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "rotateRate": 0.0,
+            "fireRate": 0.0,
+            "onHoldRotation": false,
+            "onLeft": false,
+            "paths": [],
+            "moveSpeed": 0.0,
+            "moveDistance": 0.0,
+            "bridgeLength": 0.0,
+            "connectionPoint": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isTopToBottom": true
         }
     ],
     "buttonObjectList": [
@@ -12461,6 +12706,10 @@
                 {
                     "x": -34.5,
                     "y": 21.0
+                },
+                {
+                    "x": -30.719999313354493,
+                    "y": 25.18000030517578
                 }
             ],
             "lightPositions": [],
@@ -12498,14 +12747,6 @@
                 {
                     "x": -11.5,
                     "y": 20.850000381469728
-                },
-                {
-                    "x": -10.350000381469727,
-                    "y": 28.049999237060548
-                },
-                {
-                    "x": -8.479999542236329,
-                    "y": 27.989999771118165
                 }
             ],
             "lightPositions": [],

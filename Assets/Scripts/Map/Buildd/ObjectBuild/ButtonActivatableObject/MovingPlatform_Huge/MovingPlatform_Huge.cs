@@ -101,7 +101,6 @@ public class MovingPlatform_Huge : ActivatableObjectEntity
 
     public override async void SetData<T>(T data)
     {
-
         if (typeof(T) == typeof(ButtonActivatableObjectStruct))
         {
             util = new Util();
@@ -110,8 +109,13 @@ public class MovingPlatform_Huge : ActivatableObjectEntity
         }
         _isTopToBottom = ButtonActivatedObjectStruct.isTopToBottom;
 
-        AdditionalInspectorConfig();
-        
+        if(Application.isPlaying)
+        {
+            AdditionalInspectorConfig();
+            
+            Net.Server_InitSync();
+            await util.Delay(() => { CheckActiveRequirAmount(); });
+        }
         
         //Moving Platform
         // paths = ConvertPaths(ButtonActivatedObjectStruct.paths);
@@ -156,6 +160,14 @@ public class MovingPlatform_Huge : ActivatableObjectEntity
         {
             StateCheck();
         }
+    }
+
+    public override void Clean()
+    {
+        _onReady = false;
+        _onActive = false;
+        Ani.Rebind();
+        Ani.Update(0f);
     }
 
     #region State
@@ -272,13 +284,13 @@ public class MovingPlatform_Huge : ActivatableObjectEntity
         if(!_onActive)
         {
             // power on    
+            _onActive = true;
         }
-
-        // _onActive = true;
+        
     }
     public override void Deactivated()
     {
-        // _onActive = false;
+        _onActive = false;
         //power off
     }
 
