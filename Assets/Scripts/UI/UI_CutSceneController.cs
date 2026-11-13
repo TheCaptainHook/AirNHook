@@ -87,10 +87,10 @@ public class UI_CutSceneController : UI_Base
     void Update()
     {
         // //TEST
-        // if (Input.GetKeyDown(KeyCode.Q))
-        // {
-        //     StartCutScene(CutScenePageName.Page_1);
-        // }
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            StartCutScene(CutScenePageName.Page_1);
+        }
         // //TEST
 
         //Skip loading bar

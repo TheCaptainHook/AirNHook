@@ -223,7 +223,7 @@ public class AchievementManager
         }
         else
         {
-            curDeathScriptPercent += 4;
+            curDeathScriptPercent += 25;
 
         }
 

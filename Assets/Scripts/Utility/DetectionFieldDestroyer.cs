@@ -101,77 +101,99 @@ public class DetectionFieldDestroyer : MonoBehaviour
     }
 
 
+    // private void DetectionAndDestroy(Collider2D[] cols)
+    // {
+    //     if (cols.Length <2) return;
+
+    //     Collider2D groundCol = null;
+    //     Vector2 groundPot = Vector2.zero;
+    //     Collider2D playerCol = null;
+    //     Vector2 playerPot = Vector2.zero;
+
+    //     foreach(var item in cols)
+    //     {
+    //         if((groundLayerIndex & (1 << item.gameObject.layer)) != 0)
+    //         {
+    //             groundCol = item;
+    //             groundPot = item.ClosestPoint(transform.position);
+    //         }
+
+    //         if((playerLayerIndex & (1 << item.gameObject.layer)) != 0)
+    //         {
+    //             playerCol = item;
+    //             playerPot = item.ClosestPoint(transform.position);
+    //         }
+    //     }
+    //     if(playerCol != null && groundCol != null)
+    //     {
+           
+    //         var player = Vector3.Distance(playerPot, transform.position);
+    //         var ground = Vector3.Distance(groundPot, transform.position);
+    //         Debug.Log($"Player : {playerCol.transform.position},    {player}\n, ground : {groundPot},   {ground}");
+    //         if (ground>= player)
+    //         {
+    //             if (playerCol.TryGetComponent(out IDamageable component))
+    //             {
+    //                 component.TakeDamage();
+    //             }
+
+    //         }
+          
+    //     }
+
+    // }
+
     private void DetectionAndDestroy(Collider2D[] cols)
     {
-        if (cols.Length <2) return;
+        if (cols.Length < 2) return;
 
-        Collider2D groundCol = null;
-        Vector2 groundPot = Vector2.zero;
         Collider2D playerCol = null;
-        Vector2 playerPot = Vector2.zero;
+        Collider2D groundCol = null;
+        float groundMinDist = float.MaxValue;
+        Vector2 groundPoint = Vector2.zero;
 
-        foreach(var item in cols)
+        Vector2 myPos = transform.position;
+
+        foreach (var item in cols)
         {
-            if((groundLayerIndex & (1 << item.gameObject.layer)) != 0)
-            {
-                groundCol = item;
-                groundPot = item.ClosestPoint(transform.position);
-            }
+            int bit = 1 << item.gameObject.layer;
 
-            if((playerLayerIndex & (1 << item.gameObject.layer)) != 0)
+            if ((playerLayerIndex & bit) != 0)
             {
                 playerCol = item;
-                playerPot = item.ClosestPoint(transform.position);
             }
-        }
-        if(playerCol != null && groundCol != null)
-        {
-           
-            var player = Vector3.Distance(playerPot, transform.position);
-            var ground = Vector3.Distance(groundPot, transform.position);
-            Debug.Log($"Player : {playerCol.transform.position},    {player}\n, ground : {groundPot},   {ground}");
-            if (ground>= player)
+
+            if ((groundLayerIndex & bit) != 0)
             {
-                if (playerCol.TryGetComponent(out IDamageable component))
+                Vector2 p = item.ClosestPoint(myPos);
+                float d = (p - myPos).sqrMagnitude;
+                if (d < groundMinDist)
                 {
-                    component.TakeDamage();
+                    groundMinDist = d;
+                    groundCol = item;
+                    groundPoint = p;
                 }
-
             }
-          
         }
- 
 
-        //if (cols.Length == 0) return;
-        //bool detectFloor = false;
-        //GameObject playerObj = null;
-        //foreach (Collider2D col in cols)
-        //{
-        //    if ((groundLayerMask.value & (1 << col.gameObject.layer)) != 0)
-        //    {
-        //        float _Distance = Vector3.Distance(transform.position, col.ClosestPoint(transform.position));
-        //        if (previousDistanceToFloor > _Distance)
-        //        {
-        //            previousDistanceToFloor = _Distance;
-        //            detectFloor = true;
-        //        }
-        //        else
-        //        {
-        //            previousDistanceToFloor = _Distance;
-        //        }
-        //    }
+        if (playerCol == null || groundCol == null) return;
 
-        //    if ((playerLayerMask.value & (1 << col.gameObject.layer)) != 0)
-        //    {
-        //        playerObj = col.gameObject;
-        //    }
+        // 나 -> 땅 방향
+        Vector2 toGround = groundPoint - myPos;
+        float groundDist = toGround.magnitude;
+        if (groundDist < 0.0001f) return; 
 
-        //    if (detectFloor && (playerObj != null))
-        //    {
-        //        playerObj.GetComponent<IDamageable>().TakeDamage();
-        //        return;
-        //    }
-        //}
+        Vector2 dir = toGround / groundDist;
 
+        Vector2 playerCenter = playerCol.bounds.center;
+        float t = Vector2.Dot(playerCenter - myPos, dir);
+
+        if (t > 0f && t < groundDist)
+        {
+            if (playerCol.TryGetComponent(out IDamageable component))
+            {
+                component.TakeDamage();
+            }
+        }
     }
 }

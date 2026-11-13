@@ -456,6 +456,8 @@ public class InteractableObject : NetworkBehaviour, IInteractable, IInhalable
 
     
         var buildObj = GetComponent<BuildObj>();
+        if(!buildObj.gameObject.activeSelf) return;
+        
         StartCoroutine(Co_Dissolve(buildObj.position));
     }
 

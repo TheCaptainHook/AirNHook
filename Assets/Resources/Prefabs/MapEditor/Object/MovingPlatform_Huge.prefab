@@ -248,8 +248,8 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3690635770919025948}
   m_Enabled: 1
-  m_SortingLayerID: -688237417
-  m_SortingLayer: 5
+  m_SortingLayerID: 909207883
+  m_SortingLayer: 7
   m_SortingOrder: 5
   m_SortAtRoot: 0
 --- !u!114 &7898818951283771948
@@ -388,7 +388,7 @@ MonoBehaviour:
   - {x: 2.4780583, y: -0.0037064552, z: 0}
   m_ShapePathHash: 0
   m_Mesh: {fileID: 0}
-  m_InstanceId: 57124
+  m_InstanceId: 56924
   m_LocalBounds:
     m_Center: {x: 0.0007185936, y: 2.4893599, z: 0}
     m_Extent: {x: 2.4773397, y: 2.4930663, z: 0}

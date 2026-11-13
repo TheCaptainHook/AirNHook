@@ -107,12 +107,13 @@ public class MovingPlatform_Huge : ActivatableObjectEntity
             ButtonActivatableObjectStruct objData = (ButtonActivatableObjectStruct)(object)data;
             ButtonActivatedObjectStruct = objData;
         }
+        Debug.Log($"{ButtonActivatedObjectStruct.indicatorStruct.indicator}");
         _isTopToBottom = ButtonActivatedObjectStruct.isTopToBottom;
 
         if(Application.isPlaying)
         {
             AdditionalInspectorConfig();
-            
+
             Net.Server_InitSync();
             await util.Delay(() => { CheckActiveRequirAmount(); });
         }
