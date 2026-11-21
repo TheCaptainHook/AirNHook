@@ -5,6 +5,7 @@ using System.Text;
 using System.Collections;
 using System;
 using System.Collections.Generic;
+using Random = UnityEngine.Random;
 
 public enum Mark
 {
@@ -20,6 +21,7 @@ public enum Mark
     3. Set and Convert Text
     4. Typing Sentence
 **/
+
 public class UI_EventEchoDialogue : UI_Base
 {
     // [Space(20)]
@@ -33,7 +35,6 @@ public class UI_EventEchoDialogue : UI_Base
 
     #region Dialogue
 
-
     //Mark
     Mark mark;
 
@@ -46,7 +47,6 @@ public class UI_EventEchoDialogue : UI_Base
     #endregion
 
     string testSentence = "Lorem [Ipsum] is simply dummy /1";
-
 
     #region Pattern
     private string stringToIntPattern_PlayerDeath = "/1"; //player death
@@ -67,11 +67,7 @@ public class UI_EventEchoDialogue : UI_Base
     {
         mainAnimator.SetTrigger(Open);
     }
-
-
     #endregion
-
-   
 
     private void Update()
     {
@@ -98,7 +94,6 @@ public class UI_EventEchoDialogue : UI_Base
 
         main_Text.text = "";
         main_Text.ForceMeshUpdate();
-
     }
 
 
@@ -106,11 +101,22 @@ public class UI_EventEchoDialogue : UI_Base
     public Coroutine mark_2_EffectCoroutine;
 
    
-   
+   private float _cur_activeEventEchoDialogue_percent = 0;
+    private float GetRan_Percent()
+    {
+        return Random.Range(1, 101);
+       
+    }
     #region Main
-    public void SetDialogue(string text)
+    public void SetDialogue(string text, float percent = 10)
     {
         if (Managers.AcManager._isInterrupted) return;
+        _cur_activeEventEchoDialogue_percent += percent;
+        Debug.Log($"text : {text}");
+
+        if(GetRan_Percent() >_cur_activeEventEchoDialogue_percent) return;
+        _cur_activeEventEchoDialogue_percent = 0;
+
         //Start UI Animation
         StartUI();
         //Start UI Animation
@@ -122,7 +128,7 @@ public class UI_EventEchoDialogue : UI_Base
         //main_text init
         main_Text.text = text;
         
-         StartCoroutine(DialogueEffect());
+        StartCoroutine(DialogueEffect());
 
     }
     //-----------------------------------------------------------------------250224
@@ -177,21 +183,15 @@ public class UI_EventEchoDialogue : UI_Base
     }
     //-----------------------------------------------------------------------250224
 
-
-
-
     IEnumerator ShutDownCo()
     {
         yield return new WaitForSeconds(5);
         mainAnimator.SetTrigger(Close);
         yield return new WaitForSeconds(0.3f);
         Reset();
-        CloseUI();
-        
+        CloseUI();   
     }
     #endregion
-
-
 
     #region UI
     public override void OnEnable()

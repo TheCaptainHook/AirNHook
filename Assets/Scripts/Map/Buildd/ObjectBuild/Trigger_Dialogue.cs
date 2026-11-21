@@ -22,9 +22,9 @@ public class Trigger_Dialogue : BuildObj
             _MapSaveData.ModifyDialogueData(_DialogueId);
 
             UI_Dialogue _UI = Managers.UI.ShowUI<UI_Dialogue>().GetComponent<UI_Dialogue>();
-            
             _UI.StartDialogue(_DialogueId);
            
+
         }
     }
 

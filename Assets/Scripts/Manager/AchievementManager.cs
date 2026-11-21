@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Steamworks;
-using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -213,19 +212,23 @@ public class AchievementManager
 
         }
 
-        if (GetDeathPercent())
-        {
-            //print dialogue
-            _deathIdDict.TryGetValue(damageType, out var idList);
-            int num = Random.Range(0, idList.Count);
-            UI_EED.SetDialogue(Managers.Data.language.GetSentence(idList[num]));
-            curDeathScriptPercent = 0;
-        }
-        else
-        {
-            curDeathScriptPercent += 25;
+        _deathIdDict.TryGetValue(damageType, out var idList);
+        int num = Random.Range(0, idList.Count);
+        UI_EED.SetDialogue(Managers.Data.language.GetSentence(idList[num]));
 
-        }
+        // if (GetDeathPercent())
+        // {
+        //     //print dialogue
+        //     _deathIdDict.TryGetValue(damageType, out var idList);
+        //     int num = Random.Range(0, idList.Count);
+        //     UI_EED.SetDialogue(Managers.Data.language.GetSentence(idList[num]));
+        //     curDeathScriptPercent = 0;
+        // }
+        // else
+        // {
+        //     curDeathScriptPercent += 25;
+
+        // }
 
 
         await Managers.Data.saveData.Ac_Save();
