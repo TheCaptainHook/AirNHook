@@ -16,11 +16,21 @@ public class TeslaTower_var2 : BuildObj
    public LayerMask detectLayerMask;
    public LayerMask obstacleLayerMask;
 
-    private float maxDetectRate = 0.1f;
+    private float maxDetectRate = 0.25f;
     private float curDetectRate = 0;
-    void Update()
+    // void Update()
+    // {
+    //     if (curDetectRate > maxDetectRate)
+    //     {
+    //         DetectArea();
+    //         curDetectRate = 0;
+    //     }
+    //     else curDetectRate += Time.deltaTime;
+    //     // DetectArea();
+    // }
+    void FixedUpdate()
     {
-        if (curDetectRate > maxDetectRate)
+         if (curDetectRate > maxDetectRate)
         {
             DetectArea();
             curDetectRate = 0;
@@ -28,7 +38,7 @@ public class TeslaTower_var2 : BuildObj
         else curDetectRate += Time.deltaTime;
         // DetectArea();
     }
-    
+
     #region  Detect
     // private Vector2 detectAreaOffset;
     private Collider2D[] targets = new Collider2D[5];

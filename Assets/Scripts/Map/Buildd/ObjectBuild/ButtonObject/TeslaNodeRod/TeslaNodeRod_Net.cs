@@ -5,7 +5,7 @@ using Mirror;
 using System;
 using UnityEngine.Assertions.Must;
 
-public class TeslaNodeRod_Net : NetworkBehaviour
+public class TeslaNodeRod_Net : ButtonEntity_Net
 {
     private TeslaNodeRod main;
     private ButtonObjectStruct data;

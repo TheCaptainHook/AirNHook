@@ -42,7 +42,7 @@ public class ChainLightningComponent : MonoBehaviour
             {
                 start = rod.hitPoint.position;
 
-            } else if (beforeObj.TryGetComponent(out TeslaRelayObject teslaRelayObject))
+            }else if (beforeObj.TryGetComponent(out TeslaRelayObject teslaRelayObject))
             {
                 start = teslaRelayObject.headPoint.position;
             }

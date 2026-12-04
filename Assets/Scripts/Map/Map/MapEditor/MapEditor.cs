@@ -825,13 +825,14 @@ public class MapEditor : MonoBehaviour
         FieldInfo sortingLayerField = typeof(Light2D).GetField("m_ApplyToSortingLayers", BindingFlags.NonPublic | BindingFlags.Instance);
 
         var lightData = curMap.globalLightStruct;
+        int[] allLayerIds = SortingLayer.layers.Select(l => l.id).ToArray();
 
         if(lightData.type == default)
         {
             GlobalLight.lightType = Light2D.LightType.Global;
             GlobalLight.color = Color.white;
             GlobalLight.intensity = 1;
-            sortingLayerField.SetValue(GlobalLight, new int[] { 0 });
+            sortingLayerField.SetValue(GlobalLight, allLayerIds);
             GlobalLight.blendStyleIndex = 0;
             GlobalLight.lightOrder = 0;
             GlobalLight.overlapOperation = 0;
