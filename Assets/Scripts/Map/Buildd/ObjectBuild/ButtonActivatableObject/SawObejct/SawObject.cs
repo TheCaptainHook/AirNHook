@@ -18,6 +18,7 @@ public class SawObject : ActivatableObjectEntity
         }
     }
 
+
     private Vector2 GetTargetDir(Collider2D target)
     {
         return (target.transform.position - transform.position).normalized;

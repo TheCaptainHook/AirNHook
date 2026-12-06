@@ -22,9 +22,8 @@ public class PowerSupply : ButtonEntity
             {
                 list.Add(ConvertPosition(obj.transform.position));
             }
-
         }
-
+    
         return list;
     }
 
@@ -36,13 +35,13 @@ public class PowerSupply : ButtonEntity
         {
             Net.Server_SetInit();
         }
-
     }
     #region  Clean
     public override void Clean()
     {
         GetComponent<PowerSupply_Net>().Clean();
     }
+    
     #endregion
     #region Sync TargetObejct
    
@@ -124,7 +123,7 @@ public class PowerSupply : ButtonEntity
     {
         TogglePowerSupply(onActivate);
     }
-    
+
     private void TogglePowerSupply(bool toggle)
     {
         if(targetObjects.Count == 0) return; // This field is for server settings only
@@ -136,8 +135,6 @@ public class PowerSupply : ButtonEntity
                 if (toggle) component.PowerOn();
                 else component.PowerOff();
             }
-            
-
         }
         
         foreach (var item in lightObjects)
