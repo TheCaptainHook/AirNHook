@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 enum Insulator
 {
@@ -79,7 +78,6 @@ public class TeslaTower_var2 : BuildObj
         while (curChainLightningCount <maxChainLightningCount)
         {
             radius = curChainLightningCount > 0 ? detectRadius/2 : detectRadius;
-            // radius = detectRadius/curChainLightningCount; //5
 
             int count = Physics2D.OverlapCircleNonAlloc(targetPoint, detectRadius, targets, detectLayerMask);
       
@@ -87,7 +85,8 @@ public class TeslaTower_var2 : BuildObj
 
             curTarget = AnalyzeDetectTargets(targetPoint,count);
             if (!curTarget) break;
-            if(curTarget.TryGetComponent(out LightningRod _)){
+            if(curTarget.TryGetComponent(out LightningRod _))
+            {
                 detectTargetList.Add(curTarget);
 
                 break;
@@ -198,7 +197,15 @@ public class TeslaTower_var2 : BuildObj
             
         }
         //----------------- HOOK Item Check-----------------
+        
+        //-----------------AIR Item Check-----------------
+        if(nearestTarget && nearestTarget.TryGetComponent(out AirSM air))
+        {
+            //air 
+        }
+        //-----------------AIR Item Check-----------------
 
+        
         return nearestTarget;
 
     }

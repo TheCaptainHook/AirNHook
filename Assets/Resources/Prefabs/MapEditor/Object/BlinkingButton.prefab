@@ -741,7 +741,7 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
-  _maxCooltime: 1
+  _maxCooltime: 0.5
 --- !u!114 &8296029681940684930
 MonoBehaviour:
   m_ObjectHideFlags: 0

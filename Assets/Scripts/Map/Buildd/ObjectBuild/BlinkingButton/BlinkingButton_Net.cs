@@ -44,7 +44,7 @@ public class BlinkingButton_Net : NetworkBehaviour
     private IEnumerator BlinkCoroutine()
     {
         AnimatorStateInfo info = Animator.GetCurrentAnimatorStateInfo(0);
-       yield return new WaitForSeconds(info.length);
+       yield return new WaitForSeconds(info.length-0.2f);
 
         //Sound
         //Managers.Sound.PlaySound3D(GlobalText., transform.position, 1, true);
