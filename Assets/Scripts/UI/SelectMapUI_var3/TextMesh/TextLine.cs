@@ -12,7 +12,7 @@ public enum TypingType
     Read,
 }
 
-public class TextLine : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class TextLine : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, IPointerMoveHandler
 {
     [Header("Info")]
     public int index;
@@ -47,6 +47,22 @@ public class TextLine : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         _UI_StageSelect_var3.Net.Server_GetMousePointer(index);
 
+    }
+
+    public void OnPointerMove(PointerEventData eventData)
+    {
+        if (eventData.delta.sqrMagnitude == 0f) return;
+
+        var hit = eventData.pointerCurrentRaycast.gameObject;
+        if (hit == null || hit.GetComponentInParent<TextLine>() != this)
+        return;
+
+        var ui = _UI_StageSelect_var3;
+        if (ui == null || !ui.onInteractable) return;
+
+        if (ui.curSelectTextLineIndex == index && isPointerInside) return;
+
+        OnPointerEnter(eventData);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -187,7 +203,7 @@ public class TextLine : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private void PreferredSizeWidth(string sentence)
     {
         Vector2 preferredSize = text.GetPreferredValues(sentence);
-        float paddedWidth = preferredSize.x;
+        float paddedWidth = Mathf.Max(240f, preferredSize.x + 80f);
 
         RectTransform rect = transform as RectTransform;
         RectTransform textRect = text.rectTransform;

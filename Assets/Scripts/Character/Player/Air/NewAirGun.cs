@@ -15,6 +15,7 @@ public class NewAirGun
     private Vector3 _airOffset = new(0, 0.5f);
     private bool _canControl => _air.canControl;
     private bool _canAction => _air.canAction;
+    private IInteractable _airGunMountObj => _air._airGunMountObj;
     private PlayerInput _playerInput => Managers.Game.playerInput;
     private Camera _mainCamera;
     private Vector2 _mousePosition;
@@ -705,6 +706,7 @@ public class NewAirGun
     {
         if (!_canControl || !_canAction) return;
 
+        if (_airGunMountObj != null) return;
         //if (!_rightClick || sticking) return;
         
         var mousePos = _mainCamera.ScreenToWorldPoint(_mousePosition);

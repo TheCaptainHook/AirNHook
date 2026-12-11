@@ -237,7 +237,7 @@ public class NewGrappling : MonoBehaviour
             _latestDistance = _distanceJoint2D.distance;
 
         var playerDistance = Vector2.Distance(_hook.transform.position, hookAnchor.transform.position);
-        if (Mathf.Abs(playerDistance - _distanceJoint2D.distance) >= 0.15f && _distanceChange)
+        if ((playerDistance - _distanceJoint2D.distance) >= 0.15f && _distanceChange)
         {
             _distanceJoint2D.distance = playerDistance;
         }

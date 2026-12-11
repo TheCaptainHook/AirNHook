@@ -122,6 +122,30 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
         isPointerInside = false;
         Cursor.SetCursor(null, Vector2.zero, cursorMode); // 기본 커서로 복귀
     }
+
+    private void RefreshMouseSelection()
+    {
+    if (EventSystem.current == null) return;
+
+    var pointerData = new PointerEventData(EventSystem.current)
+    {
+        position = Input.mousePosition
+    };
+
+    var results = new List<RaycastResult>();
+    EventSystem.current.RaycastAll(pointerData, results);
+
+    if (results.Count == 0) return;
+
+    // 가장 앞에서 마우스를 받는 UI만 확인
+    var line = results[0].gameObject.GetComponentInParent<TextLine>();
+
+    if (line == null || line._UI_StageSelect_var3 != this) return;
+
+    // 기존 진입 처리를 재사용: 선택 가능 여부 검사와 네트워크 반영
+    line.OnPointerEnter(pointerData);
+    }
+
     //void Update()
     //{
     //    if (Input.GetMouseButtonDown(0)) // 또는 항상 체크
@@ -130,10 +154,10 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
     //        {
     //            position = Input.mousePosition
     //        };
-
+//
     //        List<RaycastResult> results = new List<RaycastResult>();
     //        EventSystem.current.RaycastAll(pointerData, results);
-
+//
     //        foreach (var result in results)
     //        {
     //            Debug.Log("Hit UI: " + result.gameObject.name);
@@ -535,7 +559,8 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
         // yield return WriteLine("UserMap (준비중)", localColor, true, 25, 0.01f, false);
 
         maxSelectTextLineListIndex = nextWriteTextLineIndex-1;
-        curSelectTextLineIndex = maxSelectTextLineListIndex;
+        curSelectTextLineIndex = minSelectTextLineListIndex;
+        SelectTextLine();
 
         //-----------------------------------------Net Ready
         // computer.GetComponent<Computer_Net>().Cmd_ReadyClient();
@@ -606,7 +631,8 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
         yield return WriteLine("BACK", Color.red, true, 25, 0.01f, true);
 
         maxSelectTextLineListIndex = nextWriteTextLineIndex - 1;
-        curSelectTextLineIndex = nextWriteTextLineIndex;
+        curSelectTextLineIndex = minSelectTextLineListIndex;
+        SelectTextLine();
         yield return new WaitForSeconds(0.5f);
         onPrograss = false;
         onInteractable = true;
@@ -656,7 +682,8 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
         yield return WriteLine("BACK", Color.red, true, 25, 0.01f, true);
 
         maxSelectTextLineListIndex = nextWriteTextLineIndex-1;
-        curSelectTextLineIndex = nextWriteTextLineIndex;
+        curSelectTextLineIndex = minSelectTextLineListIndex;
+        SelectTextLine();
         yield return new WaitForSeconds(0.5f);
 
         Net.onReady = true;
