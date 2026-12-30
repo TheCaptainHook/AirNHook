@@ -1,3 +1,4 @@
+using Mirror;
 using UnityEngine;
 
 public class SpikeBall : InhalableObject
@@ -5,64 +6,109 @@ public class SpikeBall : InhalableObject
     [field: SerializeField] private Collider2D _coll;
     [field: SerializeField] private GameObject _breakingColl;
     [field: SerializeField] private float _minVelocity;
-    [field: SerializeField] private LayerMask _defaultLayer;
     [field: SerializeField] private LayerMask _modifiedLayer;
-    public GameObject shootingPlayer;
+    [field: SerializeField] private float _ignoreTime = 0.1f;
+
+    [SyncVar(hook = nameof(OnDangerousChanged))] private bool _isDangerous;
+    private bool _appliedDangerous;
+    private bool _isInhaling;
+    private GameObject _ignorePlayer;
+    private float _ignoreEndTime;
+    private LayerMask _originInclude;
+    private LayerMask _originForceSend;
+    private LayerMask _originForceReceive;
+
+    public GameObject IgnorePlayer => Time.time < _ignoreEndTime ? _ignorePlayer : null;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        _originInclude = _coll.includeLayers;
+        _originForceSend = _coll.forceSendLayers;
+        _originForceReceive = _coll.forceReceiveLayers;
+    }
 
     protected override void Start()
     {
         base.Start();
-        _breakingColl.SetActive(false);
+        ApplyDangerous(_isDangerous);
     }
 
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        VelocityCheck();
+
+        if (!isOwned) return;
+
+        UpdateDangerous();
     }
 
-    public override bool Inhaling(bool value, GameObject player)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        shootingPlayer = player;
-        return base.Inhaling(value, player);
+        if (_ignorePlayer == null) return;
+        if (ReferenceEquals(collision.gameObject, _ignorePlayer)) return;
+
+        _ignorePlayer = null;
+    }
+
+    public override void Inhalation(Transform accessor)
+    {
+        base.Inhalation(accessor);
+        _isInhaling = true;
+    }
+
+    public override void StopInhale(GameObject accssor)
+    {
+        base.StopInhale(accssor);
+        _isInhaling = false;
     }
 
     public override void Shooting(Vector2 force)
     {
         base.Shooting(force);
 
-        _breakingColl.SetActive(true);
-        Invoke("MakeShootingPlayerNull", 0.1f);
+        var root = GetFixedPointRootTransform();
+        _ignorePlayer = root != null ? root.gameObject : null;
+        _ignoreEndTime = Time.time + _ignoreTime;
     }
 
-    public override void StopInhale(GameObject accssor)
+    public override void OnStopAuthority()
     {
-        base.StopInhale(accssor);
-        shootingPlayer = null;
+        _isInhaling = false;
+        _ignorePlayer = null;
+        ApplyDangerous(_isDangerous);
     }
 
-    private void VelocityCheck()
+    private void UpdateDangerous()
     {
-        if (!_breakingColl.activeSelf) return;
+        bool dangerous = !_isInhaling && !_isFixed
+                         && _rigidbody.velocity.sqrMagnitude > _minVelocity * _minVelocity;
 
-        if (_rigidbody.velocity.magnitude <= _minVelocity)
-        {
-            _breakingColl.SetActive(false);
-            _coll.includeLayers = _defaultLayer;
-            _coll.forceSendLayers = _defaultLayer;
-            _coll.forceReceiveLayers = _defaultLayer;
-        }
-        else
-        {
-            _breakingColl.SetActive(true);
-            _coll.includeLayers = _modifiedLayer;
-            _coll.forceSendLayers = _modifiedLayer;
-            _coll.forceReceiveLayers = _modifiedLayer;
-        }
+        if (dangerous == _appliedDangerous) return;
+
+        ApplyDangerous(dangerous);
+        CmdSetDangerous(dangerous);
     }
 
-    private void MakeShootingPlayerNull()
+    [Command(requiresAuthority = false)]
+    private void CmdSetDangerous(bool value)
     {
-        shootingPlayer = null;
+        _isDangerous = value;
+    }
+
+    private void OnDangerousChanged(bool oldValue, bool newValue)
+    {
+        if (isOwned) return;
+
+        ApplyDangerous(newValue);
+    }
+
+    private void ApplyDangerous(bool value)
+    {
+        _appliedDangerous = value;
+        _breakingColl.SetActive(value);
+        _coll.includeLayers = value ? _modifiedLayer : _originInclude;
+        _coll.forceSendLayers = value ? _modifiedLayer : _originForceSend;
+        _coll.forceReceiveLayers = value ? _modifiedLayer : _originForceReceive;
     }
 }
