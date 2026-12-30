@@ -20907,6 +20907,7 @@ MonoBehaviour:
   collider2D: {fileID: 132653500868264655}
   <networkRigidbodySync>k__BackingField: {fileID: 6689382284729753449}
   <grabPoint>k__BackingField: {fileID: 1527109819433215527}
+  latestTarget: {fileID: 0}
   <jumpParticle>k__BackingField: {fileID: 8220490199284304412}
   <landParticle>k__BackingField: {fileID: 2649949143537624615}
   <animator>k__BackingField: {fileID: 2193380815047965984}
@@ -21033,7 +21034,7 @@ DistanceJoint2D:
   m_ConnectedAnchor: {x: 0, y: 0}
   m_AutoConfigureDistance: 0
   m_Distance: 0.005
-  m_MaxDistanceOnly: 0
+  m_MaxDistanceOnly: 1
 --- !u!95 &2193380815047965984
 Animator:
   serializedVersion: 5
@@ -21240,16 +21241,11 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
-  _wdmp_Net: {fileID: 0}
-  movingPlatformLayer:
-    serializedVersion: 2
-    m_Bits: 0
   movingPlatformMask:
     serializedVersion: 2
     m_Bits: 32768
   skin: 0.2
   _platformId: 0
-  startSync: 0
 --- !u!1773428102 &-179602218080930353
 ParentConstraint:
   m_ObjectHideFlags: 0
