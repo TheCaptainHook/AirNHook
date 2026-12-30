@@ -260,7 +260,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &8347696149705710383
 MonoBehaviour:
@@ -604,8 +604,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6715720932248342460}
-  - {fileID: 199525562022552017}
   - {fileID: 5242423386831331685}
+  - {fileID: 199525562022552017}
   m_Father: {fileID: 5389437347950009650}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.22045834, y: 0.11462964}
