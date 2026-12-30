@@ -493,6 +493,7 @@ Assets/
    LockerAnim.cs
    ObjectTypeEnum.cs
    ShowPosterScreen.cs
+   SpeedZone.cs
    SpikeBall.cs
    StageSelectorComputer.cs
    WorldTextObject.cs
