@@ -39,8 +39,12 @@ public class WalkState : BaseState
         }
 
         var groundForce = stateMachine.moveSpeed * stateMachine.moveSpeedMultiplier;
-        
-        stateMachine.rigidbody2D.AddForce(new Vector2((stateMachine.horizontal * groundForce - rigidbd.velocity.x) * groundForce, 0f));
+        var accel = groundForce;
+
+        if (stateMachine.player.isOnSpecialTile)
+            accel *= 0.2f;
+
+        stateMachine.rigidbody2D.AddForce(new Vector2((stateMachine.horizontal * groundForce - rigidbd.velocity.x) * accel, 0f));
         rigidbd.velocity = new Vector2(rigidbd.velocity.x, rigidbd.velocity.y);
     }
 
