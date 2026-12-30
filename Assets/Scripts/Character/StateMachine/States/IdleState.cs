@@ -32,6 +32,9 @@ public class IdleState : BaseState
     protected override void Move()
     {
         var groundForce = stateMachine.moveSpeed * stateMachine.moveSpeedMultiplier;
+
+        if (stateMachine.player.isOnSpecialTile)
+            groundForce *= 0.1f;
         
         stateMachine.rigidbody2D.AddForce(new Vector2(- rigidbd.velocity.x * groundForce, 0f));
         rigidbd.velocity = new Vector2(rigidbd.velocity.x, rigidbd.velocity.y);

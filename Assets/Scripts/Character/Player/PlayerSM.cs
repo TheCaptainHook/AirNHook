@@ -31,6 +31,7 @@ public class PlayerSM : NetworkBehaviour, IDamageable
     private int _pingCount;
     protected RaycastHit2D _hit;
     public bool isGround { get; protected set; }
+    public bool isOnSpecialTile { get; protected set; }
     protected LayerMask _defaultForceReceiveLayer;
     [field: SerializeField] public LayerMask halfPlatformLayer;
     public bool isHalfPlatform;
@@ -139,6 +140,7 @@ public class PlayerSM : NetworkBehaviour, IDamageable
             _hit = Physics2D.Raycast(transform.position + (Vector3.right * (0.4f * i)) + (Vector3.up * 0.2f), Vector2.down, 0.4f, playerData.floorLayerMask);
             if (!_hit) continue;
 
+            isOnSpecialTile = CheckStandingOnSpecialTile();
             isHalfPlatform = halfPlatformLayer == (halfPlatformLayer | (1 << _hit.transform.gameObject.layer));
             //isHalfPlatform = (1 << _hit.transform.gameObject.layer) == _halfPlatformLayer;
             if (isHalfPlatform && !isDownThroughPlatform)
@@ -154,10 +156,40 @@ public class PlayerSM : NetworkBehaviour, IDamageable
             coyoteTimeCount = _coyoteTime;
             return;
         }
+        isOnSpecialTile = false;
         isHalfPlatform = false;
         DownThroughHalfPlatform();
         isGround = false;
         coyoteTimeCount -= Time.deltaTime;
+    }
+
+    protected bool CheckSpecialTile(RaycastHit2D hit)
+    {
+        if (MapEditor.Instance == null) return false;
+        var map = MapEditor.Instance.placeMentSystem.specialTileMap;
+        if (map == null) return false;
+
+        Vector2 inside = hit.point - hit.normal * 0.05f;
+        Vector3Int cell = map.WorldToCell(inside);
+        return map.HasTile(cell);
+    }
+
+    protected bool CheckStandingOnSpecialTile()
+    {
+        bool anyGround = false;
+
+        for (var i = -1; i < 2; i++)
+        {
+            var hit = Physics2D.Raycast(transform.position + (Vector3.right * (0.4f * i)) + (Vector3.up * 0.2f), Vector2.down, 0.4f, playerData.floorLayerMask);
+            if (!hit)
+                continue;
+
+            anyGround = true;
+            if (!CheckSpecialTile(hit))
+                return false;
+        }
+
+        return anyGround;
     }
 
     public void StopDownThroughHalfPlatform()
