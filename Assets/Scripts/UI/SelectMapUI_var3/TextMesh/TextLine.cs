@@ -203,7 +203,7 @@ public class TextLine : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private void PreferredSizeWidth(string sentence)
     {
         Vector2 preferredSize = text.GetPreferredValues(sentence);
-        float paddedWidth = Mathf.Max(240f, preferredSize.x + 80f);
+        float paddedWidth = Mathf.Max(850f, preferredSize.x + 80f);
 
         RectTransform rect = transform as RectTransform;
         RectTransform textRect = text.rectTransform;

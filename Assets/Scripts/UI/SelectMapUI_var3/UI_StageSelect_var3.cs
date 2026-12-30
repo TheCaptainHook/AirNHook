@@ -120,7 +120,7 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
     public void OnPointerExit(PointerEventData eventData)
     {
         isPointerInside = false;
-        Cursor.SetCursor(null, Vector2.zero, cursorMode); // 기본 커서로 복귀
+        Managers.CursorManager.ClearCursor();   // 기본 커서로 복귀
     }
 
     private void RefreshMouseSelection()
@@ -253,6 +253,13 @@ public class UI_StageSelect_var3: UI_Base,IPointerEnterHandler,IPointerExitHandl
     public override void OnEnable()
     {
 
+    }
+
+    public void OnDisable()
+    {
+        if (!isPointerInside) return;
+        isPointerInside = false;
+        Managers.CursorManager.ClearCursor();
     }
 
     bool onReady;
