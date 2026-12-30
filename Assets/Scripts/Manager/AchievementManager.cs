@@ -54,7 +54,8 @@ public class AchievementManager
             { DamageType.Suicide, _suicideDeathId },
             { DamageType.Fire, _fireDeathId },
             { DamageType.Electric, _electricDeathId },
-            {DamageType.Boom,_boomDeathId}
+            {DamageType.Boom,_boomDeathId},
+            {DamageType.Destruction,_defaultDeathId },
         };
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Mirror;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.InputSystem;
@@ -368,7 +369,7 @@ public class PlayerSM : NetworkBehaviour, IDamageable
         {
             DamageType.Boom or DamageType.Suicide => (0.35f, 10f),
             DamageType.Electric or DamageType.Fire => (0.4f, 7f),
-            DamageType.Default => (0.3f, 6f),
+            DamageType.Default or DamageType.Destruction => (0.3f, 6f),
         };
 
         if (shakeParam.duration > 0)
