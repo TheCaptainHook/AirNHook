@@ -87,6 +87,7 @@ public class SpikeBall : InhalableObject
         if (dangerous == _appliedDangerous) return;
 
         ApplyDangerous(dangerous);
+        _isDangerous = dangerous;
         CmdSetDangerous(dangerous);
     }
 

@@ -206,7 +206,8 @@ public class HomingMissile : NetworkBehaviour
         Vector2 missileVel = RB.velocity;
         float missileAngVel = RB.angularVelocity;
 
-        ApplyAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel);
+        if (!isServer)
+            ApplyAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel);
         CmdAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel);
     }
 
@@ -246,18 +247,19 @@ public class HomingMissile : NetworkBehaviour
     }
 
     [Command(requiresAuthority = false)]
-    private void CmdAirGunHit(Vector2 airGunWorldPos, Vector2 missilePos, float missileRot, Vector2 missileVel, float missileAngVel)
+    private void CmdAirGunHit(Vector2 airGunWorldPos, Vector2 missilePos, float missileRot, Vector2 missileVel, float missileAngVel, NetworkConnectionToClient sender = null)
     {
         // 서버 기준으로 이미 폭발/피격된 히트는 무효 처리
         if (_isBoom || _isHit) return;
 
-        RpcAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel, connectionToClient.identity.netId);
+        ApplyAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel);
+        RpcAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel, sender.identity.netId);
     }
 
     [ClientRpc]
     private void RpcAirGunHit(Vector2 airGunWorldPos, Vector2 missilePos, float missileRot, Vector2 missileVel, float missileAngVel, uint senderNetId)
     {
-        if (NetworkClient.localPlayer.netId == senderNetId) return;
+        if (isServer || NetworkClient.localPlayer.netId == senderNetId) return;
 
         ApplyAirGunHit(airGunWorldPos, missilePos, missileRot, missileVel, missileAngVel);
     }

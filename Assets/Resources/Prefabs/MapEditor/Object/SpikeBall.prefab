@@ -73,10 +73,10 @@ PolygonCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 655360
+    m_Bits: 656384
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 2373320695
+    m_Bits: 2373319671
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -86,10 +86,10 @@ PolygonCollider2D:
     m_Bits: 4294967295
   m_ContactCaptureLayers:
     serializedVersion: 2
-    m_Bits: 655360
+    m_Bits: 656384
   m_CallbackLayers:
     serializedVersion: 2
-    m_Bits: 655360
+    m_Bits: 656384
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -425,6 +425,13 @@ MonoBehaviour:
   orgPosition: {x: 0, y: 0}
   _Dissolve_MainSprites: []
   _dissolveMaterials: []
+  _floorLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  objectDropSound: 0
+  soundVolume: 1
+  soundDistance: 10
+  soundCooldown: 0.3
   canRespawn: 0
 --- !u!114 &1792971921130787740
 MonoBehaviour:
@@ -445,13 +452,10 @@ MonoBehaviour:
   _coll: {fileID: 3375519340777205343}
   _breakingColl: {fileID: 1266065592475664862}
   _minVelocity: 10
-  _defaultLayer:
-    serializedVersion: 2
-    m_Bits: 1737664
   _modifiedLayer:
     serializedVersion: 2
     m_Bits: 1081792
-  shootingPlayer: {fileID: 0}
+  _ignoreTime: 0.1
 --- !u!1773428102 &-7958593752327026365
 ParentConstraint:
   m_ObjectHideFlags: 0
