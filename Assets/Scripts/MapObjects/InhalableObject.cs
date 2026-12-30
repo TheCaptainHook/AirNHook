@@ -99,7 +99,7 @@ public class InhalableObject : NetworkBehaviour, IInhalable
         _rigidbody.freezeRotation = true;
     }
 
-    public void Inhalation(Transform accessor)
+    public virtual void Inhalation(Transform accessor)
     {
         _accessor = accessor;
     }
