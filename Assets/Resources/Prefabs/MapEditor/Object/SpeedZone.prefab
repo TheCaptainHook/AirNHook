@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 994488778957814542}
   - component: {fileID: -5810413876586093780}
   - component: {fileID: 1562416277386610745}
-  - component: {fileID: 9083262191644427813}
+  - component: {fileID: 8984586421734612062}
   - component: {fileID: 5482102051900209638}
   - component: {fileID: 8625011531777694281}
   m_Layer: 6
@@ -83,7 +83,7 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 1
-  m_UsedByEffector: 1
+  m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
@@ -98,26 +98,18 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!249 &9083262191644427813
-AreaEffector2D:
-  serializedVersion: 2
+--- !u!114 &8984586421734612062
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8716440483222482088}
   m_Enabled: 1
-  m_UseColliderMask: 1
-  m_ColliderMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_UseGlobalAngle: 0
-  m_ForceAngle: 0
-  m_ForceMagnitude: 20
-  m_ForceVariation: 0
-  m_ForceTarget: 0
-  m_Drag: 0
-  m_AngularDrag: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53d08df1d26fe584b9bbdac467d0f8fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5482102051900209638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133,14 +125,28 @@ MonoBehaviour:
   id: 0
   transformID: 0
   position: {x: 0, y: 0}
-  offset: {x: 0, y: 0}
-  turnOff: 0
   distructionStatus: 0
+  chargeRequired: 0
+  isTransportItem: 0
+  carrierTransformNetId: 0
+  carrierTransform: {fileID: 0}
   onPlaceable: 0
   onRotateable: 1
   onScaleable: 1
+  offset: {x: 0, y: 0}
+  turnOff: 0
   setPosition: 0
   orgPosition: {x: 0, y: 0}
+  _Dissolve_MainSprites: []
+  _dissolveMaterials: []
+  _floorLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  objectDropSound: 0
+  soundVolume: 1
+  soundDistance: 10
+  soundCooldown: 0.3
+  canRespawn: 0
 --- !u!212 &8625011531777694281
 SpriteRenderer:
   m_ObjectHideFlags: 0
