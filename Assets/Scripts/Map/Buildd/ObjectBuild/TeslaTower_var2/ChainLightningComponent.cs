@@ -50,6 +50,10 @@ public class ChainLightningComponent : MonoBehaviour
             {
                 start = nodeRode.head.position;
             }
+            else if(beforeObj.TryGetComponent(out Battery battery))
+            {
+                start = battery.transform.position;
+            }
             else start = beforeObj.transform.position;
 
             lightnings[i].SetTarget(start, targets[i].gameObject);

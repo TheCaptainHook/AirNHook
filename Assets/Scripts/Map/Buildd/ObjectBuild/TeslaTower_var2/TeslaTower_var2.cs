@@ -75,34 +75,38 @@ public class TeslaTower_var2 : BuildObj
 
         detectTargetList.Clear();
 
-        while (curChainLightningCount <maxChainLightningCount)
+        while (curChainLightningCount < maxChainLightningCount)
         {
-            radius = curChainLightningCount > 0 ? detectRadius/2 : detectRadius;
+            radius = curChainLightningCount > 0 ? detectRadius : detectRadius;
 
             int count = Physics2D.OverlapCircleNonAlloc(targetPoint, detectRadius, targets, detectLayerMask);
-      
+    
             if (count == 0) break;
 
             curTarget = AnalyzeDetectTargets(targetPoint,count);
             if (!curTarget) break;
-            if(curTarget.TryGetComponent(out LightningRod _))
+            if(curTarget.TryGetComponent(out LightningRod rod))
             {
                 detectTargetList.Add(curTarget);
-
+                // targetPoint = rod.hitPoint.position;
                 break;
             }
 
             detectTargetList.Add(curTarget);
             //----------------- Set Start Point-----------------
-            if(curTarget.TryGetComponent(out LightningRod rod))
-            {
-                targetPoint = rod.hitPoint.position;
-            }else if(curTarget.TryGetComponent(out TeslaRelayObject tro))
+            // if(curTarget.TryGetComponent(out LightningRod rod))
+            // {
+            //     targetPoint = rod.hitPoint.position;
+            // }else 
+            if(curTarget.TryGetComponent(out TeslaRelayObject tro))
             {
                 targetPoint = tro.headPoint.position;
             }else if(curTarget.TryGetComponent(out TeslaNodeRod noderode))
             {
                 targetPoint = noderode.head.position;
+            }else if(curTarget.TryGetComponent(out Battery battery))
+            {
+                targetPoint = battery.transform.position;
             }else
                 targetPoint = curTarget.transform.position;
             //----------------- Set Start Point-----------------
@@ -153,12 +157,24 @@ public class TeslaTower_var2 : BuildObj
             if (targets[i].TryGetComponent(out TeslaTower_var2 _)) continue;
 
             //----------------- Set Dir -----------------
+            if(targets[i].TryGetComponent(out InteractableObjectEntity interactableObj))
+            {
+                if(!interactableObj._is_electrical_conductor) continue;
+            }
+            
+
             if(targets[i].TryGetComponent(out LightningRod rod))
             {
                 detectDir = (Vector2)rod.hitPoint.position - start;
             }else if(targets[i].TryGetComponent(out TeslaRelayObject tro))
             {
                 detectDir = (Vector2)tro.headPoint.position - start;
+            }else if(targets[i].TryGetComponent(out TeslaNodeRod nodeRode))
+            {
+                detectDir = (Vector2)nodeRode.head.position - start;
+            }else if(targets[i].TryGetComponent(out Battery battery))
+            {
+                detectDir = (Vector2)battery.transform.position - start;
             }else detectDir = (Vector2)targets[i].transform.position - start;
             //----------------- Set Dir -----------------
 
@@ -192,6 +208,14 @@ public class TeslaTower_var2 : BuildObj
                 {
                     return tro.GetComponent<Collider2D>();
                 }
+                if(item.TryGetComponent(out TeslaNodeRod nodeRode))
+                {
+                    return nodeRode.GetComponent<Collider2D>();
+                }
+                if(item.TryGetComponent(out Battery battery))
+                {
+                    return battery.GetComponent<Collider2D>();
+                }
                
             }
             
@@ -202,10 +226,10 @@ public class TeslaTower_var2 : BuildObj
         if(nearestTarget && nearestTarget.TryGetComponent(out AirSM air))
         {
             //air 
+            // air.airGun 
         }
         //-----------------AIR Item Check-----------------
 
-        
         return nearestTarget;
 
     }

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class InteractableObjectEntity : BuildObj
 {
+    public bool _is_electrical_conductor = true;
     private TransportItemEntity transportItemEntity;
     public TransportItemEntity TransportItemEntity
     {
